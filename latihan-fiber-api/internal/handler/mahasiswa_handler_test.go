@@ -39,6 +39,8 @@ func buatApp() *fiber.App {
 	api.Delete("/mahasiswa/:id", handler.HapusMahasiswa)
 	api.Patch("/mahasiswa/:id/pulihkan", handler.PulihkanMahasiswa)
 	api.Get("/matakuliah/:id", handler.DetailMatakuliah)
+	api.Post("/auth/registrasi", handler.Registrasi)
+	api.Post("/auth/login", handler.Login)
 
 	return app
 }
@@ -120,5 +122,46 @@ func TestDetailMatakuliahIdBukanAngka(t *testing.T) {
 
 	if kode != 400 {
 		t.Fatalf("status diharapkan 400, didapat %d", kode)
+	}
+}
+
+func TestBuatMahasiswaValidasiGagal(t *testing.T) {
+	kode, isi := kirim(t, "POST", "/api/mahasiswa", `{"nama":"Ab","email":"bukan-email"}`)
+
+	if kode != 422 {
+		t.Fatalf("status diharapkan 422, didapat %d", kode)
+	}
+
+	if !strings.Contains(isi, `"galat"`) || !strings.Contains(isi, `"email"`) {
+		t.Fatalf("respons harus memuat galat per field: %s", isi)
+	}
+}
+
+func TestBuatMahasiswaNimTidakValid(t *testing.T) {
+	badan := `{"program_studi_id":1,"nim":"X123456","nama":"Budi Santoso","email":"budi@example.com","angkatan":2025,"ipk":3.5}`
+	kode, isi := kirim(t, "POST", "/api/mahasiswa", badan)
+
+	if kode != 422 {
+		t.Fatalf("status diharapkan 422, didapat %d", kode)
+	}
+
+	if !strings.Contains(isi, `"nim"`) {
+		t.Fatalf("galat harus menyebut field nim: %s", isi)
+	}
+}
+
+func TestRegistrasiValidasiGagal(t *testing.T) {
+	kode, _ := kirim(t, "POST", "/api/auth/registrasi", `{"nama":"Fajar","email":"fajar@example.com","kata_sandi":"pendek"}`)
+
+	if kode != 422 {
+		t.Fatalf("status diharapkan 422, didapat %d", kode)
+	}
+}
+
+func TestLoginValidasiGagal(t *testing.T) {
+	kode, _ := kirim(t, "POST", "/api/auth/login", `{"email":"bukan-email"}`)
+
+	if kode != 422 {
+		t.Fatalf("status diharapkan 422, didapat %d", kode)
 	}
 }

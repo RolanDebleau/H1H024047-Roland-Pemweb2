@@ -4,6 +4,7 @@ import (
 	"github.com/gofiber/fiber/v3"
 
 	"latihan-fiber-api/internal/handler"
+	"latihan-fiber-api/internal/middleware"
 )
 
 func Daftarkan(app *fiber.App) {
@@ -16,22 +17,32 @@ func Daftarkan(app *fiber.App) {
 		})
 	})
 
-	api.Get("/program-studi", handler.DaftarProgramStudi)
+	api.Post("/auth/registrasi", handler.Registrasi)
+	api.Post("/auth/login", handler.Login)
 
-	mahasiswa := api.Group("/mahasiswa")
+	terlindungi := api.Group("", middleware.Autentikasi())
+
+	terlindungi.Get("/auth/profil", handler.Profil)
+	terlindungi.Post("/auth/segarkan", handler.Segarkan)
+	terlindungi.Post("/auth/logout", handler.Logout)
+
+	terlindungi.Get("/program-studi", handler.DaftarProgramStudi)
+
+	// PENTING: middleware ditulis SEBELUM handler agar pemeriksaan peran
+	// berjalan lebih dulu. Ujilah dengan token mahasiswa, harus 403.
+	mahasiswa := terlindungi.Group("/mahasiswa")
 	mahasiswa.Get("/", handler.DaftarMahasiswa)
-	mahasiswa.Post("/", handler.BuatMahasiswa)
-	// Rute statis harus sebelum "/:id" agar "nim" tidak dibaca sebagai id.
 	mahasiswa.Get("/nim/:nim", handler.DetailMahasiswaNim)
 	mahasiswa.Get("/:id", handler.DetailMahasiswa)
-	mahasiswa.Put("/:id", handler.PerbaruiMahasiswa)
-	mahasiswa.Delete("/:id", handler.HapusMahasiswa)
-	mahasiswa.Patch("/:id/pulihkan", handler.PulihkanMahasiswa)
+	mahasiswa.Post("/", middleware.HanyaPeran("admin", "dosen"), handler.BuatMahasiswa)
+	mahasiswa.Put("/:id", middleware.HanyaPeran("admin", "dosen"), handler.PerbaruiMahasiswa)
+	mahasiswa.Delete("/:id", middleware.HanyaPeran("admin"), handler.HapusMahasiswa)
+	mahasiswa.Patch("/:id/pulihkan", middleware.HanyaPeran("admin"), handler.PulihkanMahasiswa)
 
-	matakuliah := api.Group("/matakuliah")
+	matakuliah := terlindungi.Group("/matakuliah")
 	matakuliah.Get("/", handler.DaftarMatakuliah)
-	matakuliah.Post("/", handler.BuatMatakuliah)
 	matakuliah.Get("/:id", handler.DetailMatakuliah)
-	matakuliah.Put("/:id", handler.PerbaruiMatakuliah)
-	matakuliah.Delete("/:id", handler.HapusMatakuliah)
+	matakuliah.Post("/", middleware.HanyaPeran("admin", "dosen"), handler.BuatMatakuliah)
+	matakuliah.Put("/:id", middleware.HanyaPeran("admin", "dosen"), handler.PerbaruiMatakuliah)
+	matakuliah.Delete("/:id", middleware.HanyaPeran("admin"), handler.HapusMatakuliah)
 }
