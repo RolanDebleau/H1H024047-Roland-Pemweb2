@@ -2,6 +2,10 @@
 workspace:
   id: d806f742-435d-4a21-8ff7-bc6905870240
 
+cloudResources:
+  collections:
+    ../postman/collections/Pemweb2 API - Skenario Modul 5: 99c88118-5777-4f90-815a-2d6d7ed3a66a
+
 # All resources in the `postman/` folder are automatically registered in Local View.
 # Point to additional files outside the `postman/` folder to register them individually. Example:
 #localResources:
