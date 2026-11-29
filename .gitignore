@@ -25,6 +25,8 @@
 /latihan-fiber/latihan-fiber
 /latihan-fiber/*.exe
 /latihan-fiber/.env
+/latihan-fiber-api/.env
+/latihan-fiber-api/bin/
 
 # Umum
 *.log

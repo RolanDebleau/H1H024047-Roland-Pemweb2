@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base_url}}/status"
+method: GET
+headers:
+  Accept: application/json
+order: 2850866452280401

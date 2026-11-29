@@ -1,0 +1,11 @@
+$kind: http-request
+url: "{{base_url}}/mahasiswa?angkatan=2023&per_halaman=5&urut=ipk&arah=desc"
+method: GET
+headers:
+  Accept: application/json
+queryParams:
+  angkatan: "2023"
+  per_halaman: "5"
+  urut: ipk
+  arah: desc
+order: 3338742563776501

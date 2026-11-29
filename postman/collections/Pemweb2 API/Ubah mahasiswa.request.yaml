@@ -1,0 +1,9 @@
+$kind: http-request
+url: "{{base_url}}/mahasiswa/32"
+method: PUT
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: "{\r\n  \"ipk\": 3.90\r\n}"
+order: 4501729872856417

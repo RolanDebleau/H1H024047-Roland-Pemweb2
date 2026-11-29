@@ -1,0 +1,17 @@
+$kind: http-request
+url: "{{base_url}}/login"
+method: POST
+headers:
+  Accept: application/json
+body:
+  type: json
+  content: "{\r
+
+    \  \"email\": \"admin.user@admin.unsoed.ac.id\",\r
+
+    \  \"password\": \"password\",\r
+
+    \  \"device_name\": \"postman\"\r
+
+    }"
+order: 1792476043376

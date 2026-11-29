@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{base_url}}/mahasiswa/32"
+method: GET
+headers:
+  Accept: application/json
+order: 4276701140866226

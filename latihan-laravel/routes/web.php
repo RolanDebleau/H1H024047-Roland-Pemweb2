@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\MatakuliahController;
 use App\Http\Controllers\MahasiswaWebController;
 
@@ -9,9 +8,9 @@ Route::get('/data-matakuliah', [MatakuliahController::class, 'index'])->name('ma
 Route::get('/data-matakuliah/{kode}', [MatakuliahController::class, 'show'])->name('matakuliah.show');
 #Route::get('/data-mahasiswa', [MahasiswaController::class, 'index'])->name('mahasiswa.index');
 #Route::get('/data-mahasiswa/{nim}', [MahasiswaController::class, 'show'])->name('mahasiswa.show');
-Route::get('/cari-mahasiswa', [MahasiswaController::class, 'cari'])->name('mahasiswa.cari');
+Route::get('/cari-mahasiswa', [MahasiswaWebController::class, 'cari'])->name('mahasiswa.cari');
 Route::get('/mahasiswa-data', [MahasiswaWebController::class, 'index'])->name('mahasiswa.data');
-Route::get('/mahasiswa-data/{mahasiswa}', [MahasiswaWebController::class, 'show'])->name('mahasiswa.show');
+Route::get('/mahasiswa-data/{mahasiswa}', [MahasiswaWebController::class, 'show'])->name('mahasiswa.detail');
 Route::get('/mahasiswa-ipk-tertinggi', [MahasiswaWebController::class, 'ipkTertinggi'])->name('mahasiswa.ipk-tertinggi');
 
 Route::get('/salam', function () {
