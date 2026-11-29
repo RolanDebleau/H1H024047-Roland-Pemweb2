@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{base_url}}/auth/register"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Mahasiswa Uji",
+      "email": "mhs{{$timestamp}}@example.com",
+      "password": "rahasia123",
+      "password_confirmation": "rahasia123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("email_mhs", pm.response.json().data.pengguna.email);
+    language: text/javascript
+order: 5000

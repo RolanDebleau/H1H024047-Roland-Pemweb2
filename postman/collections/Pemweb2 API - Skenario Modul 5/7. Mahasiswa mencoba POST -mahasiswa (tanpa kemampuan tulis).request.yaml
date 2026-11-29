@@ -1,0 +1,23 @@
+$kind: http-request
+name: 7. Mahasiswa mencoba POST /mahasiswa (tanpa kemampuan tulis)
+url: "{{base_url}}/mahasiswa"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token_mhs}}
+body:
+  type: text
+  content: |-
+    {
+      "program_studi_id": 1,
+      "nim": "H1A125777",
+      "nama": "Percobaan Tulis",
+      "email": "percobaan@example.com",
+      "angkatan": 2025
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status 403", () => pm.response.to.have.status(403));
+    language: text/javascript
+order: 7000

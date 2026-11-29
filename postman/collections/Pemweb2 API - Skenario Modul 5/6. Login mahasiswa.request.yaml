@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/auth/login"
+method: POST
+headers:
+  Accept: application/json
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "{{email_mhs}}",
+      "password": "rahasia123"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status 200", () => pm.response.to.have.status(200));
+      pm.collectionVariables.set("token_mhs", pm.response.json().data.token);
+    language: text/javascript
+order: 6000

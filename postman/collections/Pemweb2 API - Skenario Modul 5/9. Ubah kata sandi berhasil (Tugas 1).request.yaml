@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{base_url}}/auth/password"
+method: PUT
+headers:
+  Accept: application/json
+  Content-Type: application/json
+  Authorization: Bearer {{token_mhs}}
+body:
+  type: text
+  content: |-
+    {
+      "password_lama": "rahasia123",
+      "password": "baru12345",
+      "password_confirmation": "baru12345"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 9000

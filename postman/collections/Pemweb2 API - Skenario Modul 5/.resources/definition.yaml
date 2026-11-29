@@ -1,0 +1,7 @@
+$kind: collection
+description: ""
+variables:
+  base_url: http://127.0.0.1:8000/api
+  token_admin: ""
+  token_mhs: ""
+  email_mhs: ""
