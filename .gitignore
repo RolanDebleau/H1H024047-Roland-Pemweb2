@@ -31,4 +31,6 @@
 # Umum
 *.log
 .DS_Store
-Thumbs.db
+Thumbs.db/frontend-pemweb2/node_modules
+/frontend-pemweb2/dist
+/frontend-pemweb2/.env
