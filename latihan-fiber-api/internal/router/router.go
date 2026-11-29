@@ -4,6 +4,7 @@ import (
 	"github.com/gofiber/fiber/v3"
 
 	"latihan-fiber-api/internal/handler"
+	"latihan-fiber-api/internal/middleware"
 )
 
 func Daftarkan(app *fiber.App) {
@@ -16,8 +17,10 @@ func Daftarkan(app *fiber.App) {
 		})
 	})
 
-	mahasiswa := api.Group("/mahasiswa")
+	// Tugas 3: seluruh rute mahasiswa memerlukan header X-Api-Key
+	mahasiswa := api.Group("/mahasiswa", middleware.KunciApi())
 
 	mahasiswa.Get("/", handler.DaftarMahasiswa)
+	mahasiswa.Get("/nim/:nim", handler.DetailMahasiswaNim)
 	mahasiswa.Get("/:id", handler.DetailMahasiswa)
 }
