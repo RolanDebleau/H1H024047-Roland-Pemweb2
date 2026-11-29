@@ -1,0 +1,164 @@
+openapi: 3.0.3
+info:
+  title: API Praktikum Pemrograman Web II
+  description: >
+    Layanan pengelolaan data mahasiswa. Kontrak ini mengikuti implementasi
+    saat ini: backend Laravel (CRUD penuh) dan backend Fiber (baca data).
+    Autentikasi Sanctum/JWT belum diterapkan sehingga belum ada skema keamanan.
+  version: 1.0.0
+servers:
+  - url: http://127.0.0.1:8000/api
+    description: Server pengembangan Laravel
+  - url: http://localhost:3000/api
+    description: Server pengembangan Fiber
+paths:
+  /status:
+    get:
+      summary: Memeriksa status layanan
+      responses:
+        '200':
+          description: Layanan aktif
+  /mahasiswa:
+    get:
+      summary: Menampilkan daftar mahasiswa
+      parameters:
+        - name: cari
+          in: query
+          description: Kata kunci nama atau NIM (Laravel)
+          schema:
+            type: string
+        - name: angkatan
+          in: query
+          schema:
+            type: integer
+        - name: program_studi_id
+          in: query
+          description: Filter program studi (Laravel)
+          schema:
+            type: integer
+        - name: urut
+          in: query
+          description: Kolom pengurutan nama, nim, angkatan, atau ipk (Laravel)
+          schema:
+            type: string
+            default: nama
+        - name: arah
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: asc
+        - name: per_halaman
+          in: query
+          description: Jumlah data per halaman, maksimal 100 (Laravel)
+          schema:
+            type: integer
+            default: 10
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 1
+      responses:
+        '200':
+          description: Daftar mahasiswa berhasil diambil
+        '400':
+          description: Parameter angkatan bukan angka (Fiber)
+    post:
+      summary: Menambah data mahasiswa (Laravel)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InputMahasiswa'
+      responses:
+        '201':
+          description: Data berhasil dibuat
+        '422':
+          description: Data gagal validasi
+  /mahasiswa/{id}:
+    get:
+      summary: Menampilkan satu data mahasiswa
+      parameters:
+        - $ref: '#/components/parameters/IdMahasiswa'
+      responses:
+        '200':
+          description: Data ditemukan
+        '400':
+          description: ID bukan angka (Fiber)
+        '404':
+          description: Data tidak ditemukan
+    put:
+      summary: Memperbarui data mahasiswa (Laravel)
+      parameters:
+        - $ref: '#/components/parameters/IdMahasiswa'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InputMahasiswa'
+      responses:
+        '200':
+          description: Data berhasil diperbarui
+        '404':
+          description: Data tidak ditemukan
+        '422':
+          description: Data gagal validasi
+    delete:
+      summary: Menghapus data mahasiswa (Laravel)
+      parameters:
+        - $ref: '#/components/parameters/IdMahasiswa'
+      responses:
+        '200':
+          description: Data berhasil dihapus
+        '404':
+          description: Data tidak ditemukan
+components:
+  parameters:
+    IdMahasiswa:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: integer
+  schemas:
+    InputMahasiswa:
+      type: object
+      required:
+        - program_studi_id
+        - nim
+        - nama
+        - email
+        - angkatan
+      properties:
+        program_studi_id:
+          type: integer
+          example: 1
+        nim:
+          type: string
+          maxLength: 20
+          example: H1A125001
+        nama:
+          type: string
+          maxLength: 100
+          example: Eko Saputra
+        email:
+          type: string
+          format: email
+          example: eko@example.com
+        angkatan:
+          type: integer
+          minimum: 2000
+          maximum: 2100
+          example: 2025
+        ipk:
+          type: number
+          format: float
+          minimum: 0
+          maximum: 4
+          example: 3.55
+        aktif:
+          type: boolean
+          example: true

@@ -1,0 +1,14 @@
+[Unit]
+Description=Pemweb2 Fiber API
+After=network.target mysql.service
+
+[Service]
+Type=simple
+User=www-data
+WorkingDirectory=/var/www/pemweb2-api
+ExecStart=/var/www/pemweb2-api/bin/api
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
