@@ -17,6 +17,11 @@ import (
 func main() {
 	konf := config.Muat()
 
+	// Modul 7: koneksi, migrasi, dan data awal
+	config.HubungkanBasisData(konf)
+	config.Migrasi()
+	config.DataAwal()
+
 	app := fiber.New(fiber.Config{
 		AppName:      konf.NamaAplikasi,
 		ErrorHandler: penanganGalat,
